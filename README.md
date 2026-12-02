@@ -36,10 +36,21 @@ Configurable in `REPOConfig` under `[Shop] -> UnlockMode`:
 1. Install **BepInExPack** and **REPOLib** via Thunderstore Mod Manager / r2modman.
 2. Install **TruckCams** (or drop `TruckCams.dll` into `BepInEx/plugins/`).
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-live.jpg" width="48%" alt="Live CRT Helmet Cam" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg" width="48%" alt="Offline CRT Monitor" />
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/upgrade-individual.jpg" width="48%" alt="Individual Helmet Cam Upgrade Boxes" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/upgrade-team.jpg" width="48%" alt="Team Helmet Cams Upgrade Box" />
+</p>
+
 ## 🛠️ Building from Source
 
 ```bash
-dotnet build TruckHelmetCams.csproj -c Release
+dotnet build TruckCams.csproj -c Release
 ```
 
 ## 📄 License

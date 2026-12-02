@@ -33,7 +33,7 @@ jobs:
           dotnet-version: "8.0.x"
 
       - name: Restore & Build (Release)
-        run: dotnet build TruckHelmetCams.csproj -c Release
+        run: dotnet build TruckCams.csproj -c Release
 
       - name: Package Thunderstore ZIP
         shell: pwsh
