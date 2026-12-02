@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/thunderstore/icon.png?v=1" width="180" alt="TruckCams Icon" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/thunderstore/icon.png?v=2" width="180" alt="TruckCams Icon" />
 </p>
 
 <h1 align="center">TruckCams</h1>
