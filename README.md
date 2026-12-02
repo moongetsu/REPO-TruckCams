@@ -22,6 +22,15 @@
 | :---: | :---: |
 | ![Offline CRT Monitor](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg) | ![3D Strapped Head Camera](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/head-cam-prop.jpg) |
 
+<details>
+<summary>Blender 3D Models</summary>
+
+| Retro PC & CRT Monitor | Strapped Head Camera |
+| :---: | :---: |
+| ![Blender CRT Model](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/blender-crt.png) | ![Blender Head Camera Model](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/blender-headcam.png) |
+
+</details>
+
 ---
 
 ## ✨ Features
