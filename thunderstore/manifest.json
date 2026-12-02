@@ -1,0 +1,10 @@
+{
+  "name": "TruckCams",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/moongetsu/REPO-TruckCams",
+  "description": "Adds a live CRT helmet camera monitor to the truck with purchasable Shop upgrades, 3D strapped head cameras, and 2x2 Quad View.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100",
+    "Zehs-REPOLib-4.5.1"
+  ]
+}
