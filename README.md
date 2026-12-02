@@ -10,6 +10,20 @@
 
 > **Beta Notice:** This is an early beta version. Multiplayer has not been fully tested with friends yet, so if you run into any bugs or sync issues, please open an issue on GitHub.
 
+---
+
+## 📸 Screenshots
+
+| Live CRT Helmet Cam | Shop Upgrades (Individual & Team) |
+| :---: | :---: |
+| ![Live CRT Helmet Cam](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-live.jpg) | ![Shop Upgrades](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/shop-upgrades.jpg) |
+
+| Offline CRT Monitor | 3D Strapped Head Camera |
+| :---: | :---: |
+| ![Offline CRT Monitor](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg) | ![3D Strapped Head Camera](https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/head-cam-prop.jpg) |
+
+---
+
 ## ✨ Features
 
 - **Retro CRT Workstation in the Truck**: A custom rusty desktop PC and CRT monitor on the right-side shelf inside the truck, with physical pressable Next/Prev buttons and native click sounds.
@@ -37,17 +51,6 @@ Configurable in `REPOConfig` under `[Shop] -> UnlockMode`:
 
 1. Install **BepInExPack** and **REPOLib** via Thunderstore Mod Manager / r2modman.
 2. Install **TruckCams** (or drop `TruckCams.dll` into `BepInEx/plugins/`).
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-live.jpg" width="48%" alt="Live CRT Helmet Cam" />
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/shop-upgrades.jpg" width="48%" alt="Helmet Cam and Team Helmet Cams Shop Upgrades" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg" width="48%" alt="Offline CRT Monitor" />
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/head-cam-prop.jpg" width="48%" alt="3D Strapped Head Camera Prop" />
-</p>
 
 ## 🛠️ Building from Source
 
