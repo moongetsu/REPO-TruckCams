@@ -5,7 +5,7 @@ schemaVersion = "0.0.1"
 namespace = "Moongetsu"
 name = "TruckCams"
 versionNumber = "1.0.0"
-description = "Adds a live CRT helmet camera monitor to the truck with purchasable Shop upgrades, 3D strapped head cameras, and 2x2 Quad View."
+description = "[BETA] Adds a live CRT helmet camera monitor to the truck with purchasable Shop upgrades, 3D strapped head cameras, and 2x2 Quad View."
 websiteUrl = "https://github.com/moongetsu/REPO-TruckCams"
 containsNsfwContent = false
 

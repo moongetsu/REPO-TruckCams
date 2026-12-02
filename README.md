@@ -8,6 +8,8 @@
   Watch your teammates live from the truck on a retro CRT monitor in R.E.P.O.
 </p>
 
+> **Beta Notice:** This is an early beta version. Multiplayer has not been fully tested with friends yet, so if you run into any bugs or sync issues, please open an issue on GitHub.
+
 ## ✨ Features
 
 - **Retro CRT Workstation in the Truck**: A custom rusty desktop PC and CRT monitor on the right-side shelf inside the truck, with physical pressable Next/Prev buttons and native click sounds.
@@ -40,11 +42,11 @@ Configurable in `REPOConfig` under `[Shop] -> UnlockMode`:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-live.jpg" width="48%" alt="Live CRT Helmet Cam" />
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg" width="48%" alt="Offline CRT Monitor" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/shop-upgrades.jpg" width="48%" alt="Helmet Cam and Team Helmet Cams Shop Upgrades" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/upgrade-individual.jpg" width="48%" alt="Individual Helmet Cam Upgrade Boxes" />
-  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/upgrade-team.jpg" width="48%" alt="Team Helmet Cams Upgrade Box" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/crt-offline.jpg" width="48%" alt="Offline CRT Monitor" />
+  <img src="https://raw.githubusercontent.com/moongetsu/REPO-TruckCams/main/assets/screenshots/head-cam-prop.jpg" width="48%" alt="3D Strapped Head Camera Prop" />
 </p>
 
 ## 🛠️ Building from Source
