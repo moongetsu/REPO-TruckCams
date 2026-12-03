@@ -17,7 +17,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "com.moongetsu.truckcams";
     public const string PluginName = "TruckCams";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.0.1";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -501,11 +501,16 @@ internal class HelmetCamManager : MonoBehaviour
 
     private void Update()
     {
-        if (_monitorRoot == null || _helmetCam == null || !Plugin.Enabled.Value)
+        if (!Plugin.Enabled.Value)
             return;
 
         var players = GameDirector.instance?.PlayerList;
         if (players == null || players.Count == 0)
+            return;
+
+        SyncHeadCamProps(players);
+
+        if (_monitorRoot == null || _helmetCam == null)
             return;
 
         var mainCam = GameDirector.instance?.MainCamera ?? Camera.main;
@@ -747,6 +752,9 @@ internal class HelmetCamManager : MonoBehaviour
             RenderHelmetView(unlocked[i], mainCam, rects[i], clearTarget: i == 0);
     }
 
+    private const string HeadTopRigPath =
+        "[RIG]/code_lean/code_tilt/ANIM BOT/_____________________________________/ANIM BODY BOT/_____________________________________/ANIM BODY TOP/code_body_top_up/code_body_top_side/_____________________________________/ANIM HEAD BOT/code_head_bot_up/code_head_bot_side/_____________________________________/ANIM HEAD TOP/code_head_top";
+
     private void SyncHeadCamProps(List<PlayerAvatar> players)
     {
         var activeIds = new HashSet<int>();
@@ -764,31 +772,36 @@ internal class HelmetCamManager : MonoBehaviour
                 continue;
             }
 
+            Transform? mount = p.playerAvatarVisuals?.transform.Find(HeadTopRigPath)
+                ?? p.playerAvatarVisuals?.attachPointTopHeadMiddle;
+            if (mount == null) continue;
+
             if (_headCamProps.TryGetValue(id, out var prop) && prop != null)
             {
+                if (prop.transform.parent != mount)
+                    prop.transform.SetParent(mount, false);
                 if (!prop.activeSelf) prop.SetActive(true);
                 continue;
             }
 
-            Transform? mount = p.playerAvatarVisuals?.attachPointTopHeadMiddle;
-            if (mount == null) continue;
-
             var camProp = ObjModelLoader.LoadEmbeddedHeadCam($"HelmetCamProp_{id}");
             if (camProp == null) continue;
 
+            bool isRigBone = mount.name == "code_head_top";
             camProp.transform.SetParent(mount, false);
-            camProp.transform.localPosition = new Vector3(0f, 0.01f, 0.02f);
+            camProp.transform.localPosition = isRigBone ? new Vector3(0f, 0.22f, 0.02f) : new Vector3(0f, 0.01f, 0.02f);
             camProp.transform.localRotation = Quaternion.identity;
 
-            // Compensate for Semibot rig scale so the GoPro isn't oversized
-            Vector3 parentScale = mount.lossyScale;
-            float sx = Mathf.Abs(parentScale.x) > 0.001f ? 0.85f / parentScale.x : 0.85f;
-            float sy = Mathf.Abs(parentScale.y) > 0.001f ? 0.85f / parentScale.y : 0.85f;
-            float sz = Mathf.Abs(parentScale.z) > 0.001f ? 0.85f / parentScale.z : 0.85f;
+            // Safe positive scale compensation so mirrored/animated bones never invert triangle winding
+            Vector3 ps = mount.lossyScale;
+            float sx = 0.85f / Mathf.Clamp(Mathf.Abs(ps.x), 0.25f, 4f);
+            float sy = 0.85f / Mathf.Clamp(Mathf.Abs(ps.y), 0.25f, 4f);
+            float sz = 0.85f / Mathf.Clamp(Mathf.Abs(ps.z), 0.25f, 4f);
             camProp.transform.localScale = new Vector3(sx, sy, sz);
 
-            // Hide from local player's first-person MainCamera (same as R.E.P.O.'s PlayerAvatarVisuals)
-            if (p == PlayerAvatar.instance)
+            // Hide from local player's first-person MainCamera, keep visible on remote players
+            bool isLocalPlayer = p == PlayerAvatar.instance || p.isLocal;
+            if (isLocalPlayer)
             {
                 int localLayer = LayerMask.NameToLayer("PlayerVisualsLocal");
                 foreach (var r in camProp.GetComponentsInChildren<Renderer>(true))
@@ -797,8 +810,18 @@ internal class HelmetCamManager : MonoBehaviour
                     r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
                 }
             }
+            else
+            {
+                int remoteLayer = mount.gameObject.layer;
+                foreach (var r in camProp.GetComponentsInChildren<Renderer>(true))
+                {
+                    r.gameObject.layer = remoteLayer;
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                }
+            }
 
             _headCamProps[id] = camProp;
+            Plugin.Log.LogInfo($"[HeadCamProp] Attached GoPro to '{p.playerName}' (isLocal={isLocalPlayer}, mount={mount.name}, lossyScale={ps}).");
         }
 
         // Prune disconnected players' props
