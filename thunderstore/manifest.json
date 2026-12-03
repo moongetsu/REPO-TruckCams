@@ -1,6 +1,6 @@
 {
   "name": "TruckCams",
-  "version_number": "1.0.0",
+  "version_number": "1.0.1",
   "website_url": "https://github.com/moongetsu/REPO-TruckCams",
   "description": "[BETA] Adds a live CRT helmet camera monitor to the truck with purchasable Shop upgrades, 3D strapped head cameras, and 2x2 Quad View.",
   "dependencies": [

@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Moongetsu"
 name = "TruckCams"
-versionNumber = "1.0.0"
+versionNumber = "1.0.1"
 description = "[BETA] Adds a live CRT helmet camera monitor to the truck with purchasable Shop upgrades, 3D strapped head cameras, and 2x2 Quad View."
 websiteUrl = "https://github.com/moongetsu/REPO-TruckCams"
 containsNsfwContent = false
@@ -31,4 +31,4 @@ repository = "https://thunderstore.io"
 communities = ["repo"]
 
 [publish.categories]
-repo = ["mods", "client-side", "server-side", "items", "upgrades"]
+repo = ["mods", "clientside", "serverside", "items", "upgrades", "ai-generated"]
