@@ -69,3 +69,11 @@ jobs:
           files: |
             artifacts/*.zip
             bin/Release/netstandard2.1/TruckCams.dll
+
+      - name: Publish to Thunderstore
+        if: startsWith(github.ref, 'refs/tags/v') && env.THUNDERSTORE_TOKEN != ''
+        env:
+          THUNDERSTORE_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+        run: |
+          dotnet tool install -g tcli
+          tcli publish --config-path thunderstore/thunderstore.toml --token "$THUNDERSTORE_TOKEN"
