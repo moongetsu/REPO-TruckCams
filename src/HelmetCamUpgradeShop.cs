@@ -111,6 +111,7 @@ internal static class HelmetCamShopUpgrade
         }
 
         var trigger = prefab.AddComponent<HelmetCamUpgradeTrigger>();
+        trigger.isTeamUpgrade = isTeam;
         var itemUpgrade = prefab.GetComponent<ItemUpgrade>();
         if (itemUpgrade != null)
         {
@@ -323,6 +324,7 @@ internal static class HelmetCamShopUpgrade
 
 internal class HelmetCamUpgradeTrigger : MonoBehaviour
 {
+    public bool isTeamUpgrade;
     private ItemToggle? _toggle;
 
     private void Awake()
@@ -347,7 +349,21 @@ internal class HelmetCamUpgradeTrigger : MonoBehaviour
         if (avatar == null && !SemiFunc.IsMultiplayer())
             avatar = PlayerAvatar.instance;
 
-        if (avatar != null && avatar.isLocal && HelmetCamShopUpgrade.Upgrade != null)
+        if (avatar == null || !avatar.isLocal || HelmetCamShopUpgrade.Upgrade == null)
+            return;
+
+        if (isTeamUpgrade && GameDirector.instance != null && GameDirector.instance.PlayerList != null && GameDirector.instance.PlayerList.Count > 0)
+        {
+            int granted = 0;
+            foreach (var p in GameDirector.instance.PlayerList)
+            {
+                if (p == null) continue;
+                HelmetCamShopUpgrade.Upgrade.AddLevel(p, 1);
+                granted++;
+            }
+            Plugin.Log.LogInfo($"[ShopUpgrade] {avatar.playerName} consumed Team Helmet Cams! Granted +1 Helmet Cam level to all {granted} players.");
+        }
+        else
         {
             HelmetCamShopUpgrade.Upgrade.AddLevel(avatar, 1);
             Plugin.Log.LogInfo($"[ShopUpgrade] {avatar.playerName} consumed Helmet Cam Upgrade! Level={HelmetCamShopUpgrade.Upgrade.GetLevel(avatar)}");

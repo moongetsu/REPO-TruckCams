@@ -47,10 +47,10 @@ internal static class UnlockState
 
         if (Plugin.UnlockModeConfig.Value == UnlockMode.TeamShare)
         {
-            int teamTotal = 0;
+            int teamMax = 0;
             foreach (var p in players)
-                teamTotal += HelmetCamShopUpgrade.GetPlayerLevel(p);
-            return UnityEngine.Mathf.Clamp(teamTotal, 1, 5);
+                teamMax = UnityEngine.Mathf.Max(teamMax, HelmetCamShopUpgrade.GetPlayerLevel(p));
+            return UnityEngine.Mathf.Clamp(teamMax, 1, 5);
         }
 
         return UnityEngine.Mathf.Clamp(HelmetCamShopUpgrade.GetPlayerLevel(target), 1, 5);
